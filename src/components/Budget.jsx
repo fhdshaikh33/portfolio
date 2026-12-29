@@ -1,0 +1,10 @@
+// The quota rule from AgentIQ: every feature that charges credits counts, and agent chats stop at the limit.
+import { useState } from 'react'
+const kinds = [['Chat answer', 5, '#ffd60a'], ['Report', 20, 'var(--ink)'], ['Monitor run', 10, '#8a8a95'], ['Message draft', 3, '#b89600']]
+export default function Budget() {
+  const [used, setUsed] = useState([35, 20, 20, 6]), [cap, setCap] = useState(100), [note, setNote] = useState('Spend some credits and watch the limit take effect.'), total = used.reduce((a, b) => a + b, 0), over = total >= cap
+  const spend = i => { if (i === 0 && over) return setNote(`Chat is blocked. This workspace has used ${total} of its ${cap} credits.`); setUsed(u => u.map((v, j) => j === i ? v + kinds[i][1] : v)); const now = total + kinds[i][1]; setNote(now >= cap ? `Limit reached at ${now} credits. The next chat will be blocked.` : `${kinds[i][0]} charged ${kinds[i][1]} credits.`) }
+  return <section className="demo budget"><div><h3>Spend the budget</h3><p>I made credit limits count every feature that charges, not just chat, and check them against live usage. The amounts here are samples.</p><p className="acts"><button className="btn" onClick={() => { setCap(cap + 50); setNote(`Limit raised to ${cap + 50}. Chat works again once usage is below it.`) }}>Raise limit by 50</button><button className="btn" onClick={() => { setUsed([0, 0, 0, 0]); setCap(100); setNote('A new month has started.') }}>New month</button></p></div>
+    <div><p className="total"><strong>{total}</strong> of {cap} credits used</p><div className="meter" role="img" aria-label={`${total} of ${cap} credits used`}>{used.map((v, i) => <i key={i} style={{ width: v / Math.max(cap, total) * 100 + '%', background: kinds[i][2] }} />)}</div>
+      <div className="spend">{kinds.map(([n, c, col], i) => <button key={n} className={i === 0 && over ? 'stop' : ''} onClick={() => spend(i)}><i style={{ background: col }} />{n}<span>{i === 0 && over ? 'Blocked' : `${c} credits`}</span></button>)}</div><p role="status" className="note">{note}</p></div></section>
+}

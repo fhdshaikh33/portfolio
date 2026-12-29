@@ -1,0 +1,19 @@
+// The real rules on fake data: 10 minutes for the priority vendor, open to all until 30, one winner per lot.
+import { useEffect, useRef, useState } from 'react'
+const MIN = 500, parts = [['Lighting', '8 spotlights', ['Roshni Lights', 'BeamCo', 'Stagelite']], ['Screens', '2 LED walls', ['PixelWall', 'Vistara AV', 'ScreenHub']], ['Furniture', '12 lounge chairs', ['Baithak', 'SitWell', 'Expo Chairs']]]
+const fresh = () => parts.map(([name, item, vendors]) => ({ name, item, vendors, start: performance.now(), age: 0, state: 'open', open: false, winner: -1, busy: false, queue: Promise.resolve() }))
+export default function VendorRace() {
+  const lots = useRef(null), order = useRef(1042), alive = useRef(true), box = useRef(), [, draw] = useState(0), [log, setLog] = useState(['Order 1042 paid, split into 3 categories'])
+  lots.current ??= fresh()
+  const say = t => alive.current && setLog(l => [...l.slice(-50), t]), paint = () => alive.current && draw(n => n + 1)
+  useEffect(() => { alive.current = true; const id = setInterval(() => { let live = false; for (const l of lots.current) { if (l.state !== 'open') continue; live = true; l.age = Math.min(30, (performance.now() - l.start) / MIN); if (l.age >= 10 && !l.open) { l.open = true; say(`${l.name}: priority window over, open to all`) } if (l.age >= 30 && !l.busy) { l.state = 'expired'; say(`${l.name}: offer expired`) } } if (live) paint() }, 100); return () => { alive.current = false; clearInterval(id) } }, [])
+  useEffect(() => { box.current.scrollTop = 1e6 }, [log])
+  // Requests wait in line for the lot's lock, like SELECT ... FOR UPDATE.
+  const accept = (l, i) => { l.queue = l.queue.then(async () => { if (!lots.current.includes(l)) return; if (l.state === 'won') return say(`${l.vendors[i]}: rejected, ${l.name} already taken`); if (l.state !== 'open') return
+    l.busy = true; say(`${l.vendors[i]}: SELECT ... FOR UPDATE, row locked`); await new Promise(r => setTimeout(r, 180)); l.busy = false; if (!lots.current.includes(l)) return; l.state = 'won'; l.winner = i; say(`${l.vendors[i]}: COMMIT, wins ${l.name}`); paint() }) }
+  const again = () => { lots.current = fresh(); say(`Order ${++order.current} paid, split into 3 categories`); paint() }
+  const rush = () => { if (!lots.current.some(l => l.state === 'open')) again(); for (const l of lots.current) { if (l.state !== 'open') continue; if (!l.open) { l.start = performance.now() - 10 * MIN; l.age = 10; l.open = true; say(`${l.name}: skipped ahead to minute 10`) } [0, 1, 2].sort(() => Math.random() - .5).forEach(i => accept(l, i)) } paint() }
+  const note = l => l.state === 'won' ? `${l.vendors[l.winner]} won at minute ${Math.floor(l.age)}` : l.state === 'expired' ? 'Expired, nobody accepted' : l.open ? 'Open to every vendor' : `Only ${l.vendors[0]} can accept`
+  return <section className="demo race"><div><h3>Play the vendor race</h3><p>The priority vendor gets 10 minutes alone, then everyone can accept until 30. A row lock makes sure exactly one wins. Sample data; a minute passes every half second.</p><p className="acts"><button className="btn hot" onClick={rush}>All vendors accept at once</button><button className="btn" onClick={again}>New order</button></p></div>
+    <div>{lots.current.map(l => <div className="lot" key={l.name}><h4>{l.name}: {l.item}<span>{note(l)}</span></h4><div className="bar"><i style={{ transform: `scaleX(${l.age / 30})` }} /></div><div className="vendors">{l.vendors.map((v, i) => <button key={v} className={l.state === 'won' ? i === l.winner ? 'won' : 'lost' : ''} disabled={l.state !== 'open' || (i > 0 && !l.open)} onClick={() => accept(l, i)}>{v}</button>)}</div></div>)}<ol className="log" ref={box} aria-label="Event log" aria-live="polite" data-lenis-prevent>{log.map((t, i) => <li key={i}>{t}</li>)}</ol></div></section>
+}
