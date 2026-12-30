@@ -8,7 +8,8 @@ React, Vite and three.js.
 
 - Text, projects and links: `src/data.js`
 - Colours: top of `src/styles.css`
-- SF logo shape: `src/lib/logo.js` (used by the nav and the 3D hero); browser icon: `public/logo.svg`
+- SF logo shape: `src/lib/logo.js` (used by the nav); browser tab icon: `public/icon.png`
+- Portrait: `public/fahad.webp`; hero words and stickers: `src/components/Hero.jsx`
 - Commit skyline data (dates and counts only): `src/commits.json`
 - Scenes: `src/three/*Scene.jsx`
 - Resume and project screenshots: `public/`

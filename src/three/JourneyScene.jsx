@@ -14,7 +14,7 @@ const make = (section, onStop) => s => {
   let x = 0
   for (const [text, big, stop] of track) { const h = big ? 2.7 : 1.4, k = h / cap; for (const c of text) { if (c === ' ') { x += h * .4; continue } const { g, w } = glyph(c), mat = new THREE.MeshLambertMaterial({ color: dark }), m = new THREE.Mesh(g, [mat, side]); m.scale.set(k, k, big ? k : k * 1.4); m.position.x = x + w * k / 2; scene.add(m); letters.push({ m, mat, x: m.position.x, h, stop }); x += w * k + h * .1 } x += 1.5 }
   const R = .46, ball = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 24), new THREE.MeshLambertMaterial({ color: '#1a1a1e' })); scene.add(ball, new THREE.HemisphereLight('#ffffff', '#d8c668', 2)); const l = new THREE.DirectionalLight('#fff', 2.2); l.position.set(-3, 6, 7); scene.add(l)
-  const first = letters[0].x, last = letters.at(-1).x, prism = letters.filter(q => q.stop === 2 && q.h > 2), mid = (prism[0].x + prism.at(-1).x) / 2
+  const first = letters[0].x, last = letters.at(-1).x
   let pos = null, was = -1
   return (t, dt) => {
     if (!section.current) return
@@ -25,7 +25,7 @@ const make = (section, onStop) => s => {
     ball.scale.set(2 - squash, squash, 2 - squash); ball.position.set(pos, top(A) * (1 - u) + top(B) * u + lift + R * squash, 0)
     for (const q of letters) { q.m.position.y = -press(q); q.mat.color.copy(dark).lerp(hot, smooth((pos - q.x + .25) / .3)) }
     const a = s.w / s.h, tall = a < .9, H = tall ? 12.5 : 9.6, d = H / (2 * Math.tan(Math.PI / 12)), cx = pos - (tall ? 0 : H * a * .08); camera.position.set(cx + 1.6, tall ? 6 : 4.8, d); camera.lookAt(cx, tall ? 4.4 : 2.75, 0)
-    const now = pos > mid ? 3 : letters.reduce((c, q) => q.x < pos + .6 && q.stop < 3 ? q.stop : c, 0); if (now !== was) onStop(was = now)
+    const now = letters.reduce((c, q) => q.x < pos + .6 ? q.stop : c, 0); if (now !== was) onStop(was = now)
   }
 }
 export default function JourneyScene({ section, onStop }) { const setup = useMemo(() => make(section, onStop), [section, onStop]); return <Stage setup={setup} /> }

@@ -66,11 +66,10 @@ export const tools = ['Python', 'FastAPI', 'PostgreSQL', 'TypeScript', 'React', 
 export const stops = [
   { when: 'Jan 2023 to Jun 2023', name: 'ITJOBXS', role: 'Software Developer Intern, remote', points: ['Web modules for 5,000+ monthly users', '60% less spam and fake postings'] },
   { when: 'Aug 2024 to May 2026', name: 'University of Delhi', role: 'Master of Computer Applications', points: ['Department of Computer Science, North Delhi'] },
-  { when: 'Mar 2026 to Aug 2026', name: 'Prismberry', role: 'Software Engineer Intern, Noida', points: ['Company since acquired by eYantra Ventures'] },
-  { when: 'Sep 2026 to now', name: 'Prismberry', role: 'Software Engineer, full time', points: ['AgentIQ, the AI agent platform', 'ExhibitionGear, the rental marketplace'] },
+  { when: 'Mar 2026 to now', name: 'Prismberry', role: 'Software Engineer, full time, Noida', points: ['AgentIQ, the AI agent platform', 'ExhibitionGear, the rental marketplace', 'Company acquired by eYantra Ventures'] },
 ]
 // Giant words the ball bounces across; `stop` picks the panel shown.
-export const track = [['2023', 0, 0], ['ITJOBXS', 1, 0], ['2024', 0, 1], ['DELHI UNI', 1, 1], ['2026', 0, 2], ['PRISMBERRY', 1, 2], ['NOW', 1, 3]]
+export const track = [['2023', 0, 0], ['ITJOBXS', 1, 0], ['2024', 0, 1], ['DELHI UNI', 1, 1], ['2026', 0, 2], ['PRISMBERRY', 1, 2], ['NOW', 1, 2]]
 
 export const wins = [
   ['400+', 'problems solved on LeetCode, including graphs and dynamic programming'],
