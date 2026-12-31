@@ -68,6 +68,15 @@ export const stops = [
   { when: 'Aug 2024 to May 2026', name: 'University of Delhi', role: 'Master of Computer Applications', points: ['Department of Computer Science, North Delhi'] },
   { when: 'Mar 2026 to now', name: 'Prismberry', role: 'Software Engineer, full time, Noida', points: ['AgentIQ, the AI agent platform', 'ExhibitionGear, the rental marketplace', 'Company acquired by eYantra Ventures'] },
 ]
+export const education = stops[1]
+export const skills = [
+  ['Languages', 'Python, C++, JavaScript, TypeScript'],
+  ['AI', 'OpenAI API, AI agents, Model Context Protocol (MCP), prompt engineering'],
+  ['Backend and databases', 'FastAPI, Node.js, Express, REST APIs, PostgreSQL, MySQL, MongoDB'],
+  ['Frontend', 'React, Redux Toolkit, HTML, CSS, TailwindCSS, Bootstrap'],
+  ['Cloud and tools', 'AWS (S3, SQS, SES, EventBridge), Docker, Kubernetes, Keycloak, LocalStack, Temporal, Git, Linux, Postman, Swagger UI'],
+  ['Core concepts', 'Data structures and algorithms, OOP, DBMS, operating systems'],
+]
 // Giant words the ball bounces across; `stop` picks the panel shown.
 export const track = [['2023', 0, 0], ['ITJOBXS', 1, 0], ['2024', 0, 1], ['DELHI UNI', 1, 1], ['2026', 0, 2], ['PRISMBERRY', 1, 2], ['NOW', 1, 2]]
 

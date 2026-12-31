@@ -14,3 +14,4 @@ React, Vite and three.js.
 - Scenes: `src/three/*Scene.jsx`
 - Resume and project screenshots: `public/`
 - `old-version/` holds the earlier plain HTML site and the cartoon version. Neither is part of the build.
+- Simple black-and-white view (`/#simple`): `src/components/Simple.jsx`, text from `src/data.js`
